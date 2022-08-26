@@ -1,5 +1,5 @@
 ## Login 기능 구현 하기
-- Account Entitiy에 password Column이 존재
+- Account Entity에 password Column이 존재
 - PasswordEncoder interface (encode, matches)
 - password 저장 시 단 방향 암호화 후 저장 (encode)
 - Login시 requestBody에 raw password와 DB에 저장된 encoding된 password를 비교 (matches)
