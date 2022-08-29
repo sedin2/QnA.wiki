@@ -21,8 +21,7 @@ plugins {
 }
 
 dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-web'
+    /* another dependencies */
 
     // Spring Security 추가
     implementation 'org.springframework.security:spring-security-core:5.7.2'
