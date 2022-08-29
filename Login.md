@@ -113,3 +113,75 @@ class PasswordEncodingTest {
     }
 ```
 ![image](https://user-images.githubusercontent.com/53131108/187158831-a3d7116f-bdd9-45df-9ddc-c5215d99b09c.png)
+
+#### PasswordEncoder는 그럼 어떻게 encode 할까?
+- 먼저 Bean으로 등록하는 PasswordEncoderFactories의 createDelegatingPasswordEncoder method에 들어가면
+     - encodingId를 bcrypt로 해서 DelegatingPasswordEncoder를 리턴 해준다.
+     - DelegatingPasswordEncoder을 들어가 보자.
+``` java
+	public static PasswordEncoder createDelegatingPasswordEncoder() {
+		String encodingId = "bcrypt";
+		Map<String, PasswordEncoder> encoders = new HashMap<>();
+		encoders.put(encodingId, new BCryptPasswordEncoder());
+		encoders.put("ldap", new org.springframework.security.crypto.password.LdapShaPasswordEncoder());
+		encoders.put("MD4", new org.springframework.security.crypto.password.Md4PasswordEncoder());
+		encoders.put("MD5", new org.springframework.security.crypto.password.MessageDigestPasswordEncoder("MD5"));
+		encoders.put("noop", org.springframework.security.crypto.password.NoOpPasswordEncoder.getInstance());
+		encoders.put("pbkdf2", new Pbkdf2PasswordEncoder());
+		encoders.put("scrypt", new SCryptPasswordEncoder());
+		encoders.put("SHA-1", new org.springframework.security.crypto.password.MessageDigestPasswordEncoder("SHA-1"));
+		encoders.put("SHA-256",
+				new org.springframework.security.crypto.password.MessageDigestPasswordEncoder("SHA-256"));
+		encoders.put("sha256", new org.springframework.security.crypto.password.StandardPasswordEncoder());
+		encoders.put("argon2", new Argon2PasswordEncoder());
+		return new DelegatingPasswordEncoder(encodingId, encoders); // encodingId = "bcrypt"
+	}
+```
+- DelegatingPasswordEncoder에 들어오니 자기 자신의 생성자를 또 부르고 있다. 
+- 해당하는 생성자 밑부분을 보니 idForEncode를 통해 passwordEncoder를 초기화 하고있다. 
+- idForEncode는 위에서 default로 들어온 bcrypt이다. 
+- BCryptPasswordEncoder를 사용하는것을 알 수 있다.
+``` java
+	public DelegatingPasswordEncoder(String idForEncode, Map<String, PasswordEncoder> idToPasswordEncoder) {
+		this(idForEncode, idToPasswordEncoder, DEFAULT_ID_PREFIX, DEFAULT_ID_SUFFIX); // 밑에 생성자를 호출
+	}
+
+        public DelegatingPasswordEncoder(String idForEncode, Map<String, PasswordEncoder> idToPasswordEncoder,
+			String idPrefix, String idSuffix) {
+                /* ... */
+		this.idForEncode = idForEncode;
+		this.passwordEncoderForEncode = idToPasswordEncoder.get(idForEncode); // bcrypt를 키값으로 map에서 PasswordEncoder를 찾아오고 있다.
+		this.idToPasswordEncoder = new HashMap<>(idToPasswordEncoder);
+		this.idPrefix = idPrefix;
+		this.idSuffix = idSuffix;
+	}
+```
+- BCryptPasswordEncoder encode
+     - rawPassword, salt를 인자로 BCrypt.hashpw 함수를 호출하여 encode 하는것을 볼 수 있다.
+     - getSalt 함수의 JavaDoc을 보면 BCrypt.hashpw 함수에 사용하는 salt를 만든다 적혀있다.
+     - BCrypt의 version, strength 두 인자를 가지고 salt를 만든다.
+``` java
+	@Override
+	public String encode(CharSequence rawPassword) {
+		if (rawPassword == null) {
+			throw new IllegalArgumentException("rawPassword cannot be null");
+		}
+		String salt = getSalt();
+		return BCrypt.hashpw(rawPassword.toString(), salt);
+	}
+
+	/**
+	 * Generate a salt for use with the BCrypt.hashpw() method
+	 * @param prefix the prefix value (default $2a)
+	 * @param log_rounds the log2 of the number of rounds of hashing to apply - the work
+	 * factor therefore increases as 2**log_rounds.
+	 * @return an encoded salt value
+	 * @exception IllegalArgumentException if prefix or log_rounds is invalid
+	 */
+	private String getSalt() {
+		if (this.random != null) {
+			return BCrypt.gensalt(this.version.getVersion(), this.strength, this.random);
+		}
+		return BCrypt.gensalt(this.version.getVersion(), this.strength);
+	}
+```
