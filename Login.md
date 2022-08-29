@@ -163,6 +163,7 @@ class PasswordEncodingTest {
      - rawPassword, salt를 인자로 BCrypt.hashpw 함수를 호출하여 encode 하는것을 볼 수 있다.
      - getSalt 함수의 JavaDoc을 보면 BCrypt.hashpw 함수에 사용하는 salt를 만든다 적혀있다.
      - BCrypt의 version, strength 두 인자를 가지고 salt를 만든다.
+     - rawPassword와 만들어진 salt를 가지고 hashpw 함수로 encode 한다.
 ``` java
         /* BCryptPasswordEncoder.java */
 	@Override
@@ -189,3 +190,23 @@ class PasswordEncodingTest {
 		return BCrypt.gensalt(this.version.getVersion(), this.strength);
 	}
 ```
+
+#### Bcrypt Hash 문자열의 구조
+```
+$2b$[cost]$[22 character salt][31 character hash]
+```
+```
+/* Example */
+$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy
+ \/ \/ \____________________/\_____________________________/
+Alg Cost       Salt                        Hash
+```
+- Alg: 해시 알고리즘 식별자 (bcrypt)
+- Cost: Cost factor (210 ==> 1,024 rounds)
+- Salt: 16바이트(128비트) 솔트, base64-encoded to 22 characters
+- Hash: 24바이트(192비트) 해시, base64-encoded to 31 characters
+
+#### Reference
+- [Spring Boot Dependency Versions](https://docs.spring.io/spring-boot/docs/2.7.1/reference/html/dependency-versions.html#appendix.dependency-versions)
+- [Spring Security Password Storage](https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html#authentication-password-storage)
+- [Bcrypt Wiki](https://ko.wikipedia.org/wiki/Bcrypt)
