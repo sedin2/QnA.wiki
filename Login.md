@@ -69,7 +69,7 @@ public class AppConfiguration {
          }
 ```
 
-3. PasswordEncoder encode 테스트
+#### PasswordEncoder encode 테스트
      - log를 찍어보면 rawPassword가 bcrypt PasswordEncoder를 가지고 인코딩을 한 것을 볼 수 있습니다.
 ``` java
 @Slf4j
@@ -96,7 +96,7 @@ class PasswordEncodingTest {
 ```
 ![image](https://user-images.githubusercontent.com/53131108/187131295-7d5898c9-7903-4c97-be83-6ccc993d17c8.png)
 
-4. PasswordEncoder matches 테스트
+#### PasswordEncoder matches 테스트
 ``` java
     @Test
     void passwordMatch() {
