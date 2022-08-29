@@ -56,6 +56,7 @@ public class AppConfiguration {
 2. PasswordEncoderFactories의 createDelegatingPasswordEncoder method JavaDoc
      - default PasswordEncoder로 encodingId를 bcrypt를 가지는 DelegatingPasswordEncoder가 생성되는것을 볼 수 있습니다.
 ```
+         /* PasswordEncoderFactories.java */
 	/**
 	 * Creates a {@link DelegatingPasswordEncoder} with default mappings. Additional
 	 * mappings may be added and the encoding will be updated to conform with best
@@ -119,6 +120,7 @@ class PasswordEncodingTest {
      - encodingId를 bcrypt로 해서 DelegatingPasswordEncoder를 리턴 해준다.
      - DelegatingPasswordEncoder을 들어가 보자.
 ``` java
+        /* PasswordEncoderFactories.java */
 	public static PasswordEncoder createDelegatingPasswordEncoder() {
 		String encodingId = "bcrypt";
 		Map<String, PasswordEncoder> encoders = new HashMap<>();
@@ -142,6 +144,7 @@ class PasswordEncodingTest {
 - idForEncode는 위에서 default로 들어온 bcrypt이다. 
 - BCryptPasswordEncoder를 사용하는것을 알 수 있다.
 ``` java
+        /* DelegatingPasswordEncoder.java */
 	public DelegatingPasswordEncoder(String idForEncode, Map<String, PasswordEncoder> idToPasswordEncoder) {
 		this(idForEncode, idToPasswordEncoder, DEFAULT_ID_PREFIX, DEFAULT_ID_SUFFIX); // 밑에 생성자를 호출
 	}
@@ -161,6 +164,7 @@ class PasswordEncodingTest {
      - getSalt 함수의 JavaDoc을 보면 BCrypt.hashpw 함수에 사용하는 salt를 만든다 적혀있다.
      - BCrypt의 version, strength 두 인자를 가지고 salt를 만든다.
 ``` java
+        /* BCryptPasswordEncoder.java */
 	@Override
 	public String encode(CharSequence rawPassword) {
 		if (rawPassword == null) {
