@@ -2,9 +2,10 @@
 - 예상 시나리오
      - Account Entity에 password Column이 존재
      - PasswordEncoder interface (encode, matches)
+          - default 생성 시 DelegatingPasswordEncoder
      - password 저장 시 단 방향 암호화 후 저장 (encode)
      - Login시 requestBody에 raw password와 DB에 저장된 encoding된 password를 비교 (matches)
-     - 두 값이 같다면 jwt token 발급 후 responseBody에 담고 응답
+     - matches 함수 리턴 값이 true 라면 jwt token 발급 후 responseBody에 담아 응답
 
 ### Spring Security Dependency 추가 하기
 - 먼저 build.gradle에서 Springboot version을 확인
