@@ -37,9 +37,10 @@ dependencies {
 - Spring Security Version 5.7.2 채택
 
 
-### PasswordEncoder를 Bean으로 등록
+### PasswordEncoder
 
-- Appconfiguration.java
+1. Appconfiguration.java
+     - Bean으로 등록 해줍니다.
 ``` java
 @Configuration
 public class AppConfiguration {
@@ -51,7 +52,8 @@ public class AppConfiguration {
 }
 ```
 
-- PasswordEncoderFactories의 createDelegatingPasswordEncoder method JavaDoc
+2. PasswordEncoderFactories의 createDelegatingPasswordEncoder method JavaDoc
+     - default PasswordEncoder로 encodingId를 bcrypt를 가지는 DelegatingPasswordEncoder가 생성되는것을 볼 수 있습니다.
 ```
 	/**
 	 * Creates a {@link DelegatingPasswordEncoder} with default mappings. Additional
@@ -61,7 +63,34 @@ public class AppConfiguration {
 	 *
          */
          public static PasswordEncoder createDelegatingPasswordEncoder() {
-         
+         	String encodingId = "bcrypt";
+                /* ... */
          }
 ```
-- Default로 DelegatingPasswordEncoder가 생성되는것을 볼 수 있습니다.
+
+3. PasswordEncoder encode 테스트
+     - log를 찍어보면 rawPassword가 bcrypt PasswordEncoder를 가지고 인코딩을 한 것을 볼 수 있습니다.
+``` java
+@Slf4j
+class PasswordEncodingTest {
+
+    private PasswordEncoder passwordEncoder;
+
+    @BeforeEach
+    void init() {
+        passwordEncoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+    }
+
+    @Test
+    void passwordEncode() {
+        final String rawPassword = "password";
+        String encodingPassword = passwordEncoder.encode(rawPassword);
+
+        log.debug(rawPassword);
+        log.debug(encodingPassword);
+
+        assertThat(rawPassword).isNotEqualTo(encodingPassword);
+    }
+}
+```
+![image](https://user-images.githubusercontent.com/53131108/187131295-7d5898c9-7903-4c97-be83-6ccc993d17c8.png)
