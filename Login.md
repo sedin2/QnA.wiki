@@ -35,3 +35,33 @@ dependencies {
 ![image](https://user-images.githubusercontent.com/53131108/186834684-481b65c7-7777-43c7-b572-ef3615536986.png)
 
 - Spring Security Version 5.7.2 채택
+
+
+### PasswordEncoder를 Bean으로 등록
+
+- Appconfiguration.java
+``` java
+@Configuration
+public class AppConfiguration {
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+    }
+}
+```
+
+- PasswordEncoderFactories의 createDelegatingPasswordEncoder method JavaDoc
+```
+	/**
+	 * Creates a {@link DelegatingPasswordEncoder} with default mappings. Additional
+	 * mappings may be added and the encoding will be updated to conform with best
+	 * practices. However, due to the nature of {@link DelegatingPasswordEncoder} the
+	 * updates should not impact users. The mappings current are:
+	 *
+         */
+         public static PasswordEncoder createDelegatingPasswordEncoder() {
+         
+         }
+```
+- Default로 DelegatingPasswordEncoder가 생성되는것을 볼 수 있습니다.
