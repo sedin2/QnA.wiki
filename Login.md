@@ -95,3 +95,21 @@ class PasswordEncodingTest {
 }
 ```
 ![image](https://user-images.githubusercontent.com/53131108/187131295-7d5898c9-7903-4c97-be83-6ccc993d17c8.png)
+
+4. PasswordEncoder matches 테스트
+``` java
+    @Test
+    void passwordMatch() {
+        final String password = "password";
+        String encodingPassword = passwordEncoder.encode(rawPassword);
+
+        // 일치하는 비밀번호일 때
+        assertThat(passwordEncoder.matches(password, encodingPassword)).isTrue();
+
+        final String changedPassword = "change";
+
+        // 일치하지 않는 비밀번호일 때
+        assertThat(passwordEncoder.matches(changedPassword, encodingPassword)).isFalse();
+    }
+```
+![image](https://user-images.githubusercontent.com/53131108/187158831-a3d7116f-bdd9-45df-9ddc-c5215d99b09c.png)
