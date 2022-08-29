@@ -15,9 +15,18 @@ plugins {
     // Asciidoctor
     id "org.asciidoctor.jvm.convert" version "3.3.2"
 
-    id 'org.springframework.boot' version '2.7.1'
+    id 'org.springframework.boot' version '2.7.1' // Spring Boot Version
     id 'io.spring.dependency-management' version '1.0.11.RELEASE'
     id 'java'
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Spring Security 추가
+    implementation 'org.springframework.security:spring-security-core:5.7.2'
+    testImplementation 'org.springframework.security:spring-security-test:5.7.2'
 }
 ```
 
