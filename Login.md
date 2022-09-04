@@ -7,7 +7,7 @@
      - Login시 requestBody에 raw password와 DB에 저장된 encoding된 password를 비교 (matches)
      - matches 함수 리턴 값이 true 라면 jwt token 발급 후 responseBody에 담아 응답
 
-### Spring Security Dependency 추가 하기
+### 1. Spring Security Dependency 추가 하기
 - 먼저 build.gradle에서 Springboot version을 확인
 - SpringBoot version 2.7.1
 
@@ -38,10 +38,10 @@ dependencies {
 - Spring Security Version 5.7.2 채택
 
 
-### PasswordEncoder
+### 2. PasswordEncoder
 
-1. Appconfiguration.java
-     - Bean으로 등록 해줍니다.
+#### 2-1. Appconfiguration 에서 PasswordEncoder를 Bean으로 등록 합니다.
+
 ``` java
 @Configuration
 public class AppConfiguration {
@@ -70,7 +70,7 @@ public class AppConfiguration {
          }
 ```
 
-#### PasswordEncoder encode 테스트
+#### 2-2. PasswordEncoder encode 테스트
      - log를 찍어보면 rawPassword가 bcrypt PasswordEncoder를 가지고 인코딩을 한 것을 볼 수 있습니다.
 ``` java
 @Slf4j
@@ -97,7 +97,7 @@ class PasswordEncodingTest {
 ```
 ![image](https://user-images.githubusercontent.com/53131108/187131295-7d5898c9-7903-4c97-be83-6ccc993d17c8.png)
 
-#### PasswordEncoder matches 테스트
+#### 2-3. PasswordEncoder matches 테스트
 ``` java
     @Test
     void passwordMatch() {
@@ -115,7 +115,7 @@ class PasswordEncodingTest {
 ```
 ![image](https://user-images.githubusercontent.com/53131108/187158831-a3d7116f-bdd9-45df-9ddc-c5215d99b09c.png)
 
-#### PasswordEncoder는 그럼 어떻게 encode 할까?
+#### 2-4. PasswordEncoder는 그럼 어떻게 encode 할까?
 - 먼저 Bean으로 등록하는 PasswordEncoderFactories의 createDelegatingPasswordEncoder method에 들어가면
      - encodingId를 bcrypt로 해서 DelegatingPasswordEncoder를 리턴 해준다.
      - DelegatingPasswordEncoder을 들어가 보자.
@@ -191,7 +191,7 @@ class PasswordEncodingTest {
 	}
 ```
 
-#### Bcrypt Hash 문자열의 구조
+#### 2-5. Bcrypt Hash 문자열의 구조
 ```
 $2b$[cost]$[22 character salt][31 character hash]
 ```
