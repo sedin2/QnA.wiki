@@ -1,5 +1,5 @@
 ## Login 기능 구현 하기
-- 예상 시나리오
+- 서비스 구조
      - Account Entity에 password Column이 존재
      - PasswordEncoder interface (encode, matches)
           - default 생성 시 DelegatingPasswordEncoder
