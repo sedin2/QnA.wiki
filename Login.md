@@ -206,7 +206,7 @@ Alg Cost       Salt                        Hash
 - Salt: 16바이트(128비트) 솔트, base64-encoded to 22 characters
 - Hash: 24바이트(192비트) 해시, base64-encoded to 31 characters
 
-#### Reference
+## Reference
 - [Spring Boot Dependency Versions](https://docs.spring.io/spring-boot/docs/2.7.1/reference/html/dependency-versions.html#appendix.dependency-versions)
 - [Spring Security Password Storage](https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html#authentication-password-storage)
 - [Bcrypt Wiki](https://ko.wikipedia.org/wiki/Bcrypt)
