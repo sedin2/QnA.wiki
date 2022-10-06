@@ -75,3 +75,24 @@ docker pull blahblah/repo:latest # DockerHub blahblah 사용자의 repo 저장�
           - --rm
                - Automatically remove the container when it exits
                - **컨테이너를 나가면 자동으로 삭제 해줌**
+
+
+- Docker Compose
+```yml
+version: '3'
+services:
+  web:                               # 서비스 이름 설정
+    container_name: web              # 컨테이너 이름 설정
+    image: blahblah/repository:web   # DockerHubUser/Repository:Tag
+    expose:                          # 호스트 내부의 컨테이너들만 해당 포트로 엑세스 가능 
+      - '8080'
+
+  nginx:
+    container_name: nginx
+    image: blahblah/repository:nginx
+    ports:                           # 호스트 외부의 다른 호스트들도 해당 포트로 엑세스 가능
+      - '80:80'
+    depends_on:                      # 다른 서비스를 먼저 실행하게 의존 설정
+      - web                          # 서비스 이름
+
+```
